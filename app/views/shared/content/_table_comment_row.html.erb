@@ -5,7 +5,8 @@
   # Admins see every comment.
   # Otherwise: authors always see their own comment. Everyone else (including guests)
   # only sees another user's comment when status is RANT or APPR.
-  # Session filters: rants_only => only RANT; author_only => only current user's comments.
+  # Session filters: rants_only true => include rants in the list; false/nil => hide all rants.
+  # author_only => only current user's comments.
   show_cc = false
 
   if admin_on?
@@ -18,8 +19,8 @@
       show_cc = ["RANT", "APPR"].include?(c.review_status)
     end
 
-    if @rants_only
-      show_cc &&= c.review_status == "RANT"
+    unless @rants_only
+      show_cc &&= c.review_status != "RANT"
     end
 
     if @author_only
