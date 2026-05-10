@@ -1,0 +1,4 @@
+<%= turbo_stream.replace "comment-row-#{@comment.id}" do %>
+  <%= render partial: "shared/content/table_comment_row", locals: { c: @comment } %>
+<% end %>
+<%= turbo_stream.update "pblog-modal-body" do %><% end %>

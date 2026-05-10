@@ -1,0 +1,9 @@
+<%= turbo_stream.append "comments_list" do %>
+  <%= render partial: "shared/content/table_comment_row", locals: { c: @comment } %>
+<% end %>
+<%= turbo_stream.update "pblog-modal-body" do %>
+  <div class="p-3 text-center">
+    <p class="mb-3">Your comment was saved.</p>
+    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+  </div>
+<% end %>

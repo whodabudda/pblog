@@ -25,6 +25,7 @@ class CommentsController < ApplicationController
   def new
     @comment = Comment.new
     @comment.commentable_id = params[:commentable_content_id]
+    @comment.user_id = current_user.id
     #@comment.commentable_type = CommentableContent.find(params[:commentable_content_id]).type
     #@type = @comment.commentable_type
     #render :layout => false
@@ -57,10 +58,18 @@ class CommentsController < ApplicationController
         end
         format.html {redirect_to welcome_home_path, notice: "Comment was successfully saved"}
         format.json { render :show, status: :created, location: @comment}
+        format.turbo_stream
         format.js
       else
         format.html { render :new }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update(
+            "pblog-modal-body",
+            partial: "comments/form",
+            locals: { ismodal: true }
+          ), status: :unprocessable_entity
+        end
       end
     end
   end
@@ -75,10 +84,17 @@ class CommentsController < ApplicationController
         @user = User.find(@comment.user_id)
         format.html { redirect_to @comment, notice: 'Comment was successfully updated.' }
         format.json { render :show, status: :ok, location: @comment }
-        format.js
+        format.turbo_stream
       else
         format.html { render :edit }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.update(
+            "pblog-modal-body",
+            partial: "comments/form",
+            locals: { ismodal: true }
+          ), status: :unprocessable_entity
+        end
       end
     end
   end

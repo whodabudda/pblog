@@ -10,11 +10,19 @@ Admin id:  if an Admin reviewer has not yet been assigned, or if the current Adm
     @ismodal = false
   end
 %>
-
 <%
 my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}")
 %>
-<%= form_for @comment , remote: true, :html => { :role => "form" } do |f| %>
+<%= form_with model: @comment, local: false, html: { role: "form" } do |f| %>
+  <% if @comment.errors.any? %>
+    <div class="alert alert-danger" role="alert">
+      <ul class="mb-0 ps-3">
+        <% @comment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
   <% if @ismodal %>
     <div class='modal-body'> </div>
   <%end%>
@@ -22,18 +30,21 @@ my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}")
     If Admin, and Comment had previously been reviewed by a different admin, show warning
   -->
   <%if (((!@comment.reviewed_by.nil?) and (admin_on?) and (@comment.reviewed_by != current_admin.id))) %>
-   <p class="alert alert-danger"> If you change the status on this comment, you will transfer admin responsibility for this comment to yourself. Current admin is <%= Admin.find(@comment.reviewed_by).email%></p> 
+    <p class="alert alert-danger"> If you change the status on this comment, you will transfer admin responsibility for this comment to yourself. Current admin is <%= Admin.find(@comment.reviewed_by).email%></p>
   <%end%>
   <!--
     Admins are not allowed to change the Comment itself, only the status.  The comment text is shown for the admins reference.
   -->
- <div class="field">
+  <% my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}, admin_on: #{admin_on?}") %>
+  <div class="field">
     <%= f.label :comment_text %><br>
-    <%#= f.text_area :comment_text, readonly: admin_on? ? true : false, :class => 'comment-text-input',id: admin_on? ? nil : 'editor' %>
-    <%= f.text_area :comment_text, readonly: admin_on? ? true : false, :class => 'comment-text-input',id: 'editor' %>
+    <%#= f.text_area :comment_text, readonly: admin_on? ? true : false, :class => 'comment-text-input',id: 'editor' %>
+    <div data-controller="quill" data-quill-readonly-value="<%= admin_on? ? 'true' : 'false' %>">
+      <%= f.text_area :comment_text, data: { quill_target: "input" } %>
+    </div>
   </div>
   <div class="field">
-     <%= f.text_field :user_id, value: current_user.id, hidden: true,readonly: true if !admin_on?%>
+    <%= f.text_field :user_id, value: current_user.id, hidden: true,readonly: true if !admin_on?%>
   </div>
   <div class="field">
     <%#= f.label :commentable_id %><br>
@@ -45,15 +56,15 @@ my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}")
     Display the Status drop-down.  
     If the comment is updated, or the status is changed, the current admin will be assigned to the comment.
   -->
- <div class="field ">
-  <% if admin_on? %>
-   <div class="field ">
-   <% revoptions = Hash.new
+  <div class="field ">
+    <% if admin_on? %>
+      <div class="field ">
+        <% revoptions = Hash.new
    (I18n.t '.comment_review_status').each do |k,v| revoptions[v[:name]] = k end
   %>
-<% @confirm_line =  "Are you sure you want to transfer Admin duties for this comment to yourself?"%>
-   <%= f.label :review_status %><br>
-   <%=f.select :review_status, options_for_select(revoptions,@comment.review_status),{}, {
+        <% @confirm_line =  "Are you sure you want to transfer Admin duties for this comment to yourself?"%>
+        <%= f.label :review_status %><br>
+        <%=f.select :review_status, options_for_select(revoptions,@comment.review_status),{}, {
     :data => { remote: true,
                 confirm: (((!@comment.reviewed_by.nil?) and (@comment.reviewed_by != current_admin.id)) ? @confirm_line : nil),
                :url => url_for(:controller => "comments", 
@@ -61,61 +72,47 @@ my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}")
                      :id => @comment.id.to_s,
                      :reviewed_by => current_admin.id)
    }}
-   %> 
-   </div>
-  <div class="field">
-     <%= f.text_field :reviewed_by, value: current_admin.id, hidden: true%>
-  </div>
-  <% end # admin_on%>
- <!--
+   %>
+      </div>
+      <div class="field">
+        <%= f.text_field :reviewed_by, value: current_admin.id, hidden: true%>
+      </div>
+    <% end # admin_on%>
+    <!--
    This partial form is usually displayed as a modal.  If so, the application layout will not be invoked, and we need to provide our own footer. 
- --> 
-  <% if @ismodal %>
-    <% 
+ -->
+    <% if @ismodal %>
+      <% 
      if admin_on?
       @footer_message = "Reviewing comment for #{User.find(@comment.user_id).email}.
         If the status is 'Needs Revision', please send a Review to the user explaining why. "
      else
       @footer_message = "Please send a message via the Review option when you are ready to submit your comment"
-     end
-      %>
-    </div> <!-- modal-body-->
+    end
+    %>
+    </div>
+    <!-- modal-body-->
     <div class="modal-footer">
       <div class="container col-xs-12">
-      <div class="row justify-content-between" >
-      <div class="col-md-6">
-        <p> <%= @footer_message %> </p>
+        <div class="row justify-content-between" >
+          <div class="col-md-6">
+            <p> <%= @footer_message %> </p>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close<br/>
+              (discard pending changes)</button>
+          </div>
+          <div class="col-md-5 offset-md-1">
+            <%= f.submit class: "btn btn-primary" %>
+          </div>
+        </div>
       </div>
-      <div class="col-md-5 offset-md-1"> 
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <%= f.submit class: "btn btn-primary" %>
-      </div>
-    </div>
-    </div>
     </div>
   <%else%>
     <div class="actions">
-     <%# don't allow admins to save or edit comments%>
-     <% if !admin_on?%>
-     <%= f.submit%>
-     <% end %>
+      <%# don't allow admins to save or edit comments%>
+      <% if !admin_on?%>
+        <%= f.submit%>
+      <% end %>
     </div>
     <%#= render partial: "shared/footer", locals: { footer_message: @footer_message}  %>
   <%end #if modal%>
-<% end #form_for%>
-
-<%if false %>
-<script type="module">
- MyClassicEditor
-    .create( document.querySelector( '#editor' ) )
-    .then( editor => {
-        console.log( editor );
-    } )
-    .catch( error => {
-      <%if admin_on? %>
-      editor.isReadOnly = true;
-      <%end%>
-        console.error( error );
-   } );
-</script>
-<%end%>
+<% end %>
