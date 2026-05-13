@@ -13,7 +13,7 @@ Admin id:  if an Admin reviewer has not yet been assigned, or if the current Adm
 <%
 my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}")
 %>
-<%= form_with model: @comment, local: false, html: { role: "form" } do |f| %>
+<%= form_with model: @comment, html: { role: "form" } do |f| %>
   <% if @comment.errors.any? %>
     <div class="alert alert-danger" role="alert">
       <ul class="mb-0 ps-3">
