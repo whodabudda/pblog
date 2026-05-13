@@ -93,15 +93,14 @@ my_debug("in comments/form partial: #{action_name}, ismodal: #{@ismodal}")
     </div>
     <!-- modal-body-->
     <div class="modal-footer">
-      <div class="container col-xs-12">
-        <div class="row justify-content-between" >
-          <div class="col-md-6">
-            <p> <%= @footer_message %> </p>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close<br/>
-              (discard pending changes)</button>
+      <div class="container-fluid px-0">
+        <div class="row align-items-center gy-2">
+          <div class="col-12 col-md">
+            <p class="mb-0 small text-muted"> <%= @footer_message %> </p>
           </div>
-          <div class="col-md-5 offset-md-1">
-            <%= f.submit class: "btn btn-primary" %>
+          <div class="col-12 col-md-auto d-flex flex-wrap gap-2 justify-content-md-end">
+            <button type="button" class="btn btn-outline-secondary" data-action="click->modal-comment#tryClose">Close</button>
+            <%= f.submit "Save", class: "btn btn-primary" %>
           </div>
         </div>
       </div>

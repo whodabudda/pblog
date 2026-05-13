@@ -1,13 +1,27 @@
-
 <!-- Modal -->
 <div class="modal fade" id="pblogModal" tabindex="-1" role="dialog" aria-labelledby="pblogModalLongTitle" aria-hidden="true">
   <div class="modal-dialog modal-lg" role="dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="pblogModalLongTitle">Modal title</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button>
+    <div class="modal-content position-relative" data-controller="modal-comment">
+      <div class="modal-header flex-wrap align-items-center gap-2 py-2">
+        <h5 class="modal-title mb-0 flex-shrink-0" id="pblogModalLongTitle">Modal title</h5>
+        <div id="pblog-modal-banner" class="flex-grow-1 text-end small" role="status" aria-live="polite"></div>
+        <button type="button" class="btn-close flex-shrink-0" data-action="click->modal-comment#tryClose" aria-label="Close"></button>
       </div>
-      <div class="modal-body-placeholder" id="pblog-modal-body">
+      <div class="modal-body-placeholder border-top" id="pblog-modal-body">
+      </div>
+      <div
+        class="pblog-exit-guard"
+        data-modal-comment-target="exitGuard"
+        data-action="click->modal-comment#cancelExitGuard"
+        hidden>
+        <div class="pblog-exit-guard__panel bg-white p-3 rounded shadow" data-action="click->modal-comment#stopPropagation">
+          <p class="mb-3">You have unsaved changes. What would you like to do?</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-end">
+            <button type="button" class="btn btn-outline-secondary" data-action="click->modal-comment#cancelExitGuard">Cancel</button>
+            <button type="button" class="btn btn-outline-danger" data-action="click->modal-comment#discardAndClose">Exit without saving</button>
+            <button type="button" class="btn btn-primary" data-action="click->modal-comment#saveAndExit">Save and exit</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

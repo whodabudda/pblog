@@ -5,6 +5,8 @@
 import { application } from "./application"
 import QuillController from "./quill_controller"
 import PblogModalController from "./pblog_modal_controller"
+import ModalCommentController from "./modal_comment_controller"
 
 application.register("quill", QuillController)
 application.register("pblog-modal", PblogModalController)
+application.register("modal-comment", ModalCommentController)

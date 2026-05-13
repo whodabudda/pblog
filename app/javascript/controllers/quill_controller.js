@@ -52,9 +52,8 @@ initialize() {
 
     // Keep textarea in sync for form submit
     this.quill.on("text-change", () => {
-      this.inputTarget.value = this.quill.root.innerHTML;
-       if (!this.pasteUploading) this.replaceBase64Images();
-//      this.replaceBase64Images();
+      this.syncInputFromQuill();
+      if (!this.pasteUploading) this.replaceBase64Images();
     });
 
     // Paste handler: upload data URLs and replace inline
@@ -78,6 +77,11 @@ if (form) {
     this.initToolbarTooltips();
     this.initWordImport();
  }  //connect
+
+  syncInputFromQuill() {
+    this.inputTarget.value = this.quill.root.innerHTML;
+    this.inputTarget.dispatchEvent(new Event("input", { bubbles: true }));
+  }
 
   async selectLocalImage() {
     const input = document.createElement("input");
@@ -357,7 +361,7 @@ async handlePaste(event) {
     if (!this._resizeState) return;
     const { img } = this._resizeState;
     this._resizeState = null;
-    this.inputTarget.value = this.quill.root.innerHTML;
+    this.syncInputFromQuill();
     this.showResizeHandles(img);
   }
 
@@ -389,7 +393,7 @@ async handlePaste(event) {
       img.style.margin = '0 auto';
     }
 
-    this.inputTarget.value = this.quill.root.innerHTML;
+    this.syncInputFromQuill();
   }
   initToolbarTooltips() {
     setTimeout(() => {
@@ -500,7 +504,7 @@ async handlePaste(event) {
           'user'
         );
         this.quill.setSelection(range.index + delta.length(), 'user');
-        this.inputTarget.value = this.quill.root.innerHTML;
+        this.syncInputFromQuill();
 
       } catch (err) {
         console.error('Import failed:', err);

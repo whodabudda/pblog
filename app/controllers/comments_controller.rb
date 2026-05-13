@@ -68,11 +68,18 @@ class CommentsController < ApplicationController
         format.html { render :new }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
         format.turbo_stream do
-          render turbo_stream: turbo_stream.update(
-            "pblog-modal-body",
-            partial: "comments/form",
-            locals: { ismodal: true }
-          ), status: :unprocessable_entity
+          render turbo_stream: [
+            turbo_stream.update(
+              "pblog-modal-banner",
+              partial: "shared/modal_message_banner",
+              locals: { kind: :error, message: "Could not save your comment. Please fix the errors below." }
+            ),
+            turbo_stream.update(
+              "pblog-modal-body",
+              partial: "comments/form",
+              locals: { ismodal: true }
+            )
+          ], status: :unprocessable_entity
         end
       end
     end
@@ -93,11 +100,18 @@ class CommentsController < ApplicationController
         format.html { render :edit }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
         format.turbo_stream do
-          render turbo_stream: turbo_stream.update(
-            "pblog-modal-body",
-            partial: "comments/form",
-            locals: { ismodal: true }
-          ), status: :unprocessable_entity
+          render turbo_stream: [
+            turbo_stream.update(
+              "pblog-modal-banner",
+              partial: "shared/modal_message_banner",
+              locals: { kind: :error, message: "Could not save changes. Please fix the errors below." }
+            ),
+            turbo_stream.update(
+              "pblog-modal-body",
+              partial: "comments/form",
+              locals: { ismodal: true }
+            )
+          ], status: :unprocessable_entity
         end
       end
     end

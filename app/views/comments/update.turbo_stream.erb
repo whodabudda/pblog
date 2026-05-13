@@ -1,4 +1,11 @@
 <%= turbo_stream.replace "comment-row-#{@comment.id}" do %>
   <%= render partial: "shared/content/table_comment_row", locals: { c: @comment } %>
 <% end %>
-<%= turbo_stream.update "pblog-modal-body" do %><% end %>
+<%= turbo_stream.update "pblog-modal-banner" do %>
+  <%= render partial: "shared/modal_message_banner", locals: { kind: :success, message: "Changes saved." } %>
+<% end %>
+<%= turbo_stream.update "pblog-modal-body" do %>
+  <div data-controller="pblog-modal">
+    <%= render partial: "comments/form", locals: { ismodal: true } %>
+  </div>
+<% end %>

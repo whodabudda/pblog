@@ -4,3 +4,39 @@
 @import "welcome";
 // etc.
 
+#pblog-modal-banner {
+  min-height: 1.5rem;
+}
+
+.pblog-modal-banner--success {
+  background-color: #d1f4e0;
+  color: #0d4024;
+  border: 1px solid #9ddbb5;
+}
+
+.pblog-modal-banner--error {
+  background-color: #ffd6e8;
+  color: #5c1030;
+  border: 1px solid #f0a8c8;
+}
+
+.pblog-exit-guard {
+  position: absolute;
+  inset: 0;
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(33, 37, 41, 0.35);
+}
+
+.pblog-exit-guard[hidden] {
+  display: none !important;
+}
+
+.pblog-exit-guard__panel {
+  max-width: 26rem;
+  width: 100%;
+}
+
