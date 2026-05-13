@@ -36,11 +36,15 @@ class CommentsController < ApplicationController
   end
 
   #
-  #generally called as JS
+  #generally called as JS; modal uses turbo_stream
   #
   def edit
     @comment
-   # @type = params[:commentable_type]
+    respond_to do |format|
+      format.html { redirect_to(request.referer || welcome_home_path) }
+      format.js
+      format.turbo_stream
+    end
   end
 
   #

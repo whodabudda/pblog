@@ -68,7 +68,7 @@
           Action 
         </button>
         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-          <%= link_to "Edit", edit_comment_path(c.id), data: { turbo: false , remote: true },class: "dropdown-item" if c.review_status != 'APPR' or admin_on? %>
+          <%= link_to "Edit", edit_comment_path(c.id), class: "dropdown-item", data: { turbo_stream: true } if c.review_status != 'APPR' or admin_on? %>
           <%= link_to "Review", comment_reviews_path(comment_id: c.id),"data-turbo" => false , class: "dropdown-item"  %>
         </div>
       </div>

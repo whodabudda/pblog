@@ -1,0 +1,9 @@
+<%= turbo_stream.update "pblog-modal-banner" do %><% end %>
+<%= turbo_stream.update "pblogModalLongTitle" do %>
+  Edit comment
+<% end %>
+<%= turbo_stream.update "pblog-modal-body" do %>
+  <div data-controller="pblog-modal">
+    <%= render partial: "comments/form", locals: { ismodal: true } %>
+  </div>
+<% end %>

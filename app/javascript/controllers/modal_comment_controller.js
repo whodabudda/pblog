@@ -12,30 +12,43 @@ export default class extends Controller {
     this.allowHide = false
     this.inputListener = () => this.checkDirty()
 
-    this.afterRender = () => {
-      this.bindFormWhenPresent()
-      this.scheduleBannerAutoHide()
-    }
     this.onSubmitEnd = (event) => this.handleSubmitEnd(event)
     this.onHideModal = (event) => this.handleHideModal(event)
 
-    document.addEventListener("turbo:after-stream-render", this.afterRender)
     document.addEventListener("turbo:submit-end", this.onSubmitEnd)
 
     const modalEl = this.modalElement()
     if (modalEl) modalEl.addEventListener("hide.bs.modal", this.onHideModal)
 
+    // Turbo 8 does not dispatch turbo:after-stream-render; observe the modal body so we
+    // bind the comment form whenever a stream (or anything) injects markup into it.
+    const modalBody = this.element.querySelector("#pblog-modal-body")
+    if (modalBody) {
+      this.onModalBodyMutate = () => {
+        clearTimeout(this.bodyMutationTimer)
+        this.bodyMutationTimer = setTimeout(() => {
+          this.bindFormWhenPresent()
+          this.scheduleBannerAutoHide()
+        }, 10)
+      }
+      this.bodyObserver = new MutationObserver(this.onModalBodyMutate)
+      this.bodyObserver.observe(modalBody, { childList: true, subtree: true })
+    }
+
     this.bindFormWhenPresent()
   }
 
   disconnect() {
-    document.removeEventListener("turbo:after-stream-render", this.afterRender)
     document.removeEventListener("turbo:submit-end", this.onSubmitEnd)
     const modalEl = this.modalElement()
     if (modalEl) modalEl.removeEventListener("hide.bs.modal", this.onHideModal)
+    if (this.bodyObserver) {
+      this.bodyObserver.disconnect()
+      this.bodyObserver = null
+    }
     this.unbindForm()
     clearTimeout(this.bannerTimer)
-    clearTimeout(this.snapshotTimer)
+    clearTimeout(this.bodyMutationTimer)
   }
 
   bindFormWhenPresent() {
@@ -51,7 +64,7 @@ export default class extends Controller {
     this.dirty = false
     form.addEventListener("input", this.inputListener, true)
     form.addEventListener("change", this.inputListener, true)
-    this.scheduleSnapshotCapture()
+    this.captureSnapshot()
   }
 
   unbindForm() {
@@ -60,12 +73,6 @@ export default class extends Controller {
     this.boundForm.removeEventListener("change", this.inputListener, true)
     this.boundForm = null
     this.initialSignature = null
-  }
-
-  scheduleSnapshotCapture() {
-    clearTimeout(this.snapshotTimer)
-    this.captureSnapshot()
-    this.snapshotTimer = setTimeout(() => this.captureSnapshot(), 450)
   }
 
   captureSnapshot() {
@@ -94,6 +101,7 @@ export default class extends Controller {
 
   tryClose(event) {
     event?.preventDefault()
+    this.bindFormWhenPresent()
     this.checkDirty()
     if (!this.dirty) {
       this.allowHide = true
@@ -108,6 +116,7 @@ export default class extends Controller {
       this.allowHide = false
       return
     }
+    this.bindFormWhenPresent()
     this.checkDirty()
     if (!this.dirty) return
     event.preventDefault()
@@ -146,7 +155,7 @@ export default class extends Controller {
       return
     }
 
-    if (event.detail.success) this.scheduleSnapshotCapture()
+    if (event.detail.success) this.captureSnapshot()
   }
 
   scheduleBannerAutoHide() {
