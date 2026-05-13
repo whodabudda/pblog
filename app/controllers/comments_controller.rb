@@ -28,7 +28,11 @@ class CommentsController < ApplicationController
     @comment.user_id = current_user.id
     #@comment.commentable_type = CommentableContent.find(params[:commentable_content_id]).type
     #@type = @comment.commentable_type
-    #render :layout => false
+    respond_to do |format|
+      format.html
+      format.js
+      format.turbo_stream
+    end
   end
 
   #
