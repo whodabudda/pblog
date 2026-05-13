@@ -7,12 +7,18 @@ Rails.application.routes.draw do
   get 'welcome/doc'
   get 'welcome/cktest'
 
-  get 'utils/toggleAdmin'
-  get 'utils/toggleRantsOnly'
+patch 'utils/toggleAdmin', to: 'utils#toggleAdmin'
+patch 'welcome/toggleRantsOnly', to: 'welcome#toggleRantsOnly'
+patch 'welcome/myCommentsOnly', to: 'welcome#myCommentsOnly'
+patch 'welcome/filtersOff', to: 'welcome#filtersOff'
+#  changed from get to patch because these routes are changing the state of the session, which is not idempotent and should not be a get request.  This also allows us to use link_to with method: :patch instead of button_to, which is more appropriate for these actions.
+#  get 'utils/toggleAdmin'
+#  get 'utils/toggleRantsOnly'
+#  get 'welcome/toggleRantsOnly'
+#  get 'welcome/myCommentsOnly'
+#  get 'welcome/filtersOff'
+
   get 'utils/modal_image_resize'
-  get 'welcome/toggleRantsOnly'
-  get 'welcome/myCommentsOnly'
-  get 'welcome/filtersOff'
   get 'comments/show_admin'
 
 #  get 'commentable_contents/show_by_type'
@@ -23,6 +29,7 @@ Rails.application.routes.draw do
   get "user_options/toggle_email/:id" => 'user_options#toggle_email', :as => :toggle_email
   get "user_options/send_test_push_notification" => 'user_options#send_test_push_notification', :as => :send_test_push_notification
   get "user_options/send_test_email_notification" => 'user_options#send_test_email_notification', :as => :send_test_email_notification
+  post "uploads" => "uploads#create"
   resources :comment_reviews
   resources :comments
   resources :commentable_contents do

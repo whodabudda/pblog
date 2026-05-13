@@ -1,0 +1,70 @@
+  <style>
+  /* 1. THE RECURSION KILLER: Stop flexbox from reaching the editor */
+  [data-controller="editor"],
+  .editor-container,
+  .ck-reset_all {
+    display: block !important;
+    position: relative !important; /* Required for balloon anchoring */
+    float: none !important;
+    clear: both !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* 2. THE FLOATING UI FIX: Ensure toolbars/balloons are visible and static */
+  .ck-body-wrapper {
+    z-index: 99999 !important;
+    position: absolute !important;
+  }
+
+  .ck-balloon-panel {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* 3. TABLE & IMAGE RESIZING: Force blocks to be stable during drag */
+  .ck-content table,
+  .ck-content .ck-widget {
+    display: table !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    table-layout: auto !important;
+    user-select: auto !important;
+  }
+
+  /* 4. HOVER RECURSION FIX: Disable visual shifts on icon hover */
+  .ck.ck-button {
+    transition: none !important;
+  }
+
+  .ck.ck-button:hover {
+    background: #f0f0f0 !important;
+  }
+
+  /* 5. IMAGE HANDLES: Ensure they are visible for clicking */
+  .ck-widget.ck-widget_selected {
+    outline: 2px solid #0076ff !important;
+  }
+
+  .ck-widget__resizer {
+    display: block !important;
+    visibility: visible !important;
+  }
+  /* Set a minimum or fixed height for the boxed area */
+  .ck-editor__editable {
+    min-height: 300px;
+    max-height: 600px;
+  }
+</style>
+<div data-controller="editor" class="ck-reset_all">
+  <!-- Use a static wrapper to anchor the balloon toolbar -->
+  <div data-editor-target="toolbar" class="ck-reset_all" style="min-height: 40px; border: 1px solid #ccc;"></div>
+  <div class="editor-container" style="border: 1px solid #ccc; min-height: 400px; padding: 10px; background: white;">
+    <div data-editor-target="editor" class="ck-content">
+      <p>Hi There Pblog Contributer. Try inserting an image or table now!</p>
+    </div>
+  </div>
+</div>

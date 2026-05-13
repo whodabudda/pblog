@@ -1,0 +1,9 @@
+<div data-controller="quill">
+  <textarea data: { quill_target: "input" } ></textarea >
+</div>
+<%if false%>
+  <script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+  <script>
+    CKEDITOR.replace('editor1');
+  </script>
+<%end%>

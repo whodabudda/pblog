@@ -1,0 +1,119 @@
+                                  Prefix Verb   URI Pattern                                                                                       Controller#Action
+                            welcome_home GET    /welcome/home(.:format)                                                                           welcome#home
+                                         POST   /welcome/home(.:format)                                                                           welcome#home
+                           welcome_about GET    /welcome/about(.:format)                                                                          welcome#about
+                             welcome_doc GET    /welcome/doc(.:format)                                                                            welcome#doc
+                          welcome_cktest GET    /welcome/cktest(.:format)                                                                         welcome#cktest
+                       utils_toggleAdmin GET    /utils/toggleAdmin(.:format)                                                                      utils#toggleAdmin
+                   utils_toggleRantsOnly GET    /utils/toggleRantsOnly(.:format)                                                                  utils#toggleRantsOnly
+                utils_modal_image_resize GET    /utils/modal_image_resize(.:format)                                                               utils#modal_image_resize
+                 welcome_toggleRantsOnly GET    /welcome/toggleRantsOnly(.:format)                                                                welcome#toggleRantsOnly
+                  welcome_myCommentsOnly GET    /welcome/myCommentsOnly(.:format)                                                                 welcome#myCommentsOnly
+                      welcome_filtersOff GET    /welcome/filtersOff(.:format)                                                                     welcome#filtersOff
+                     comments_show_admin GET    /comments/show_admin(.:format)                                                                    comments#show_admin
+         commentable_contents_show_by_id GET    /commentable_contents/show_by_id(.:format)                                                        commentable_contents#show_by_id
+                             new_comment GET    /comments/new_comment/:id(.:format)                                                               comments#new_comment
+                           change_status GET    /comments/change_status/:id(.:format)                                                             comments#change_status
+                     toggle_subscription GET    /user_options/toggle_subscription/:id(.:format)                                                   user_options#toggle_subscription
+                            toggle_email GET    /user_options/toggle_email/:id(.:format)                                                          user_options#toggle_email
+             send_test_push_notification GET    /user_options/send_test_push_notification(.:format)                                               user_options#send_test_push_notification
+            send_test_email_notification GET    /user_options/send_test_email_notification(.:format)                                              user_options#send_test_email_notification
+                         comment_reviews GET    /comment_reviews(.:format)                                                                        comment_reviews#index
+                                         POST   /comment_reviews(.:format)                                                                        comment_reviews#create
+                      new_comment_review GET    /comment_reviews/new(.:format)                                                                    comment_reviews#new
+                     edit_comment_review GET    /comment_reviews/:id/edit(.:format)                                                               comment_reviews#edit
+                          comment_review GET    /comment_reviews/:id(.:format)                                                                    comment_reviews#show
+                                         PATCH  /comment_reviews/:id(.:format)                                                                    comment_reviews#update
+                                         PUT    /comment_reviews/:id(.:format)                                                                    comment_reviews#update
+                                         DELETE /comment_reviews/:id(.:format)                                                                    comment_reviews#destroy
+                                comments GET    /comments(.:format)                                                                               comments#index
+                                         POST   /comments(.:format)                                                                               comments#create
+                                         GET    /comments/new(.:format)                                                                           comments#new
+                            edit_comment GET    /comments/:id/edit(.:format)                                                                      comments#edit
+                                 comment GET    /comments/:id(.:format)                                                                           comments#show
+                                         PATCH  /comments/:id(.:format)                                                                           comments#update
+                                         PUT    /comments/:id(.:format)                                                                           comments#update
+                                         DELETE /comments/:id(.:format)                                                                           comments#destroy
+        new_commentable_content_comments GET    /commentable_contents/:commentable_content_id/comments/new(.:format)                              comments#new
+       edit_commentable_content_comments GET    /commentable_contents/:commentable_content_id/comments/edit(.:format)                             comments#edit
+            commentable_content_comments GET    /commentable_contents/:commentable_content_id/comments(.:format)                                  comments#show
+                                         PATCH  /commentable_contents/:commentable_content_id/comments(.:format)                                  comments#update
+                                         PUT    /commentable_contents/:commentable_content_id/comments(.:format)                                  comments#update
+                                         DELETE /commentable_contents/:commentable_content_id/comments(.:format)                                  comments#destroy
+                                         POST   /commentable_contents/:commentable_content_id/comments(.:format)                                  comments#create
+                    commentable_contents GET    /commentable_contents(.:format)                                                                   commentable_contents#index
+                                         POST   /commentable_contents(.:format)                                                                   commentable_contents#create
+                 new_commentable_content GET    /commentable_contents/new(.:format)                                                               commentable_contents#new
+                edit_commentable_content GET    /commentable_contents/:id/edit(.:format)                                                          commentable_contents#edit
+                     commentable_content GET    /commentable_contents/:id(.:format)                                                               commentable_contents#show
+                                         PATCH  /commentable_contents/:id(.:format)                                                               commentable_contents#update
+                                         PUT    /commentable_contents/:id(.:format)                                                               commentable_contents#update
+                                         DELETE /commentable_contents/:id(.:format)                                                               commentable_contents#destroy
+                            user_options GET    /user_options(.:format)                                                                           user_options#index
+                                         POST   /user_options(.:format)                                                                           user_options#create
+                         new_user_option GET    /user_options/new(.:format)                                                                       user_options#new
+                        edit_user_option GET    /user_options/:id/edit(.:format)                                                                  user_options#edit
+                             user_option GET    /user_options/:id(.:format)                                                                       user_options#show
+                                         PATCH  /user_options/:id(.:format)                                                                       user_options#update
+                                         PUT    /user_options/:id(.:format)                                                                       user_options#update
+                                         DELETE /user_options/:id(.:format)                                                                       user_options#destroy
+                        new_user_session GET    /users/sign_in(.:format)                                                                          sessions#new
+                            user_session POST   /users/sign_in(.:format)                                                                          sessions#create
+                    destroy_user_session DELETE /users/sign_out(.:format)                                                                         sessions#destroy
+                       new_user_password GET    /users/password/new(.:format)                                                                     devise/passwords#new
+                      edit_user_password GET    /users/password/edit(.:format)                                                                    devise/passwords#edit
+                           user_password PATCH  /users/password(.:format)                                                                         devise/passwords#update
+                                         PUT    /users/password(.:format)                                                                         devise/passwords#update
+                                         POST   /users/password(.:format)                                                                         devise/passwords#create
+                cancel_user_registration GET    /users/cancel(.:format)                                                                           devise/registrations#cancel
+                   new_user_registration GET    /users/sign_up(.:format)                                                                          devise/registrations#new
+                  edit_user_registration GET    /users/edit(.:format)                                                                             devise/registrations#edit
+                       user_registration PATCH  /users(.:format)                                                                                  devise/registrations#update
+                                         PUT    /users(.:format)                                                                                  devise/registrations#update
+                                         DELETE /users(.:format)                                                                                  devise/registrations#destroy
+                                         POST   /users(.:format)                                                                                  devise/registrations#create
+                   new_user_confirmation GET    /users/confirmation/new(.:format)                                                                 devise/confirmations#new
+                       user_confirmation GET    /users/confirmation(.:format)                                                                     devise/confirmations#show
+                                         POST   /users/confirmation(.:format)                                                                     devise/confirmations#create
+                       new_admin_session GET    /admins/sign_in(.:format)                                                                         sessions#new
+                           admin_session POST   /admins/sign_in(.:format)                                                                         sessions#create
+                   destroy_admin_session DELETE /admins/sign_out(.:format)                                                                        sessions#destroy
+                      new_admin_password GET    /admins/password/new(.:format)                                                                    devise/passwords#new
+                     edit_admin_password GET    /admins/password/edit(.:format)                                                                   devise/passwords#edit
+                          admin_password PATCH  /admins/password(.:format)                                                                        devise/passwords#update
+                                         PUT    /admins/password(.:format)                                                                        devise/passwords#update
+                                         POST   /admins/password(.:format)                                                                        devise/passwords#create
+               cancel_admin_registration GET    /admins/cancel(.:format)                                                                          devise/registrations#cancel
+                  new_admin_registration GET    /admins/sign_up(.:format)                                                                         devise/registrations#new
+                 edit_admin_registration GET    /admins/edit(.:format)                                                                            devise/registrations#edit
+                      admin_registration PATCH  /admins(.:format)                                                                                 devise/registrations#update
+                                         PUT    /admins(.:format)                                                                                 devise/registrations#update
+                                         DELETE /admins(.:format)                                                                                 devise/registrations#destroy
+                                         POST   /admins(.:format)                                                                                 devise/registrations#create
+                                    root GET    /                                                                                                 welcome#home
+           rails_postmark_inbound_emails POST   /rails/action_mailbox/postmark/inbound_emails(.:format)                                           action_mailbox/ingresses/postmark/inbound_emails#create
+              rails_relay_inbound_emails POST   /rails/action_mailbox/relay/inbound_emails(.:format)                                              action_mailbox/ingresses/relay/inbound_emails#create
+           rails_sendgrid_inbound_emails POST   /rails/action_mailbox/sendgrid/inbound_emails(.:format)                                           action_mailbox/ingresses/sendgrid/inbound_emails#create
+     rails_mandrill_inbound_health_check GET    /rails/action_mailbox/mandrill/inbound_emails(.:format)                                           action_mailbox/ingresses/mandrill/inbound_emails#health_check
+           rails_mandrill_inbound_emails POST   /rails/action_mailbox/mandrill/inbound_emails(.:format)                                           action_mailbox/ingresses/mandrill/inbound_emails#create
+            rails_mailgun_inbound_emails POST   /rails/action_mailbox/mailgun/inbound_emails/mime(.:format)                                       action_mailbox/ingresses/mailgun/inbound_emails#create
+          rails_conductor_inbound_emails GET    /rails/conductor/action_mailbox/inbound_emails(.:format)                                          rails/conductor/action_mailbox/inbound_emails#index
+                                         POST   /rails/conductor/action_mailbox/inbound_emails(.:format)                                          rails/conductor/action_mailbox/inbound_emails#create
+       new_rails_conductor_inbound_email GET    /rails/conductor/action_mailbox/inbound_emails/new(.:format)                                      rails/conductor/action_mailbox/inbound_emails#new
+      edit_rails_conductor_inbound_email GET    /rails/conductor/action_mailbox/inbound_emails/:id/edit(.:format)                                 rails/conductor/action_mailbox/inbound_emails#edit
+           rails_conductor_inbound_email GET    /rails/conductor/action_mailbox/inbound_emails/:id(.:format)                                      rails/conductor/action_mailbox/inbound_emails#show
+                                         PATCH  /rails/conductor/action_mailbox/inbound_emails/:id(.:format)                                      rails/conductor/action_mailbox/inbound_emails#update
+                                         PUT    /rails/conductor/action_mailbox/inbound_emails/:id(.:format)                                      rails/conductor/action_mailbox/inbound_emails#update
+                                         DELETE /rails/conductor/action_mailbox/inbound_emails/:id(.:format)                                      rails/conductor/action_mailbox/inbound_emails#destroy
+new_rails_conductor_inbound_email_source GET    /rails/conductor/action_mailbox/inbound_emails/sources/new(.:format)                              rails/conductor/action_mailbox/inbound_emails/sources#new
+   rails_conductor_inbound_email_sources POST   /rails/conductor/action_mailbox/inbound_emails/sources(.:format)                                  rails/conductor/action_mailbox/inbound_emails/sources#create
+   rails_conductor_inbound_email_reroute POST   /rails/conductor/action_mailbox/:inbound_email_id/reroute(.:format)                               rails/conductor/action_mailbox/reroutes#create
+                      rails_service_blob GET    /rails/active_storage/blobs/redirect/:signed_id/*filename(.:format)                               active_storage/blobs/redirect#show
+                rails_service_blob_proxy GET    /rails/active_storage/blobs/proxy/:signed_id/*filename(.:format)                                  active_storage/blobs/proxy#show
+                                         GET    /rails/active_storage/blobs/:signed_id/*filename(.:format)                                        active_storage/blobs/redirect#show
+               rails_blob_representation GET    /rails/active_storage/representations/redirect/:signed_blob_id/:variation_key/*filename(.:format) active_storage/representations/redirect#show
+         rails_blob_representation_proxy GET    /rails/active_storage/representations/proxy/:signed_blob_id/:variation_key/*filename(.:format)    active_storage/representations/proxy#show
+                                         GET    /rails/active_storage/representations/:signed_blob_id/:variation_key/*filename(.:format)          active_storage/representations/redirect#show
+                      rails_disk_service GET    /rails/active_storage/disk/:encoded_key/*filename(.:format)                                       active_storage/disk#show
+               update_rails_disk_service PUT    /rails/active_storage/disk/:encoded_token(.:format)                                               active_storage/disk#update
+                    rails_direct_uploads POST   /rails/active_storage/direct_uploads(.:format)                                                    active_storage/direct_uploads#create

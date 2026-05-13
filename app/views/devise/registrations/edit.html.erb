@@ -4,22 +4,14 @@
   <%= render "devise/shared/error_messages", resource: resource %>
  
 <div class="field">
-    <%#= defined? :avatar ? image_tag(:avatar.url(:thumb)) : image_tag("fallback/thumb_DefaultPerson.png") %>
     <%= f.label :avatar , :class => "form_label" do %>
-     <%#=f.file_field :avatar %>
-     <%#= image_tag(resource.avatar.url(:thumb), :id =>"preview") %>
      <%=f.file_field :avatar , :class => 'pictureInput'%>
     <div id="target" style="width:150px">
      <%= image_tag(resource.avatar.url(:thumb)) %>
      <font class="fakelink" color="blue"> Change Avatar </font>
     </div>
-     <%#= f.file_field :avatar, :class => 'photo_upload', :id => "image_#{resource.id}" %>  
-     <%#= link_to image_tag(resource.avatar.url(:thumb)) if resource.avatar? %>
-     <%#= f.file_field link_to image_tag(resource.avatar.url(:thumb)),controller: "/utils", action: "display_new_img", remote: true, image_name: resource.avatar.url, "data-turbolinks" => false  if resource.avatar? %> 
     <%end%>
  </div>
-<%#= image_tag @image, :id=>"preview-photo" %>
-<%#= file_field 'image','photo', :onchange => "preview(this);" %>
 
  <div class="field">
     <%= f.label :email %><br />

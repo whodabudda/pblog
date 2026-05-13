@@ -11,3 +11,6 @@ Rails.application.config.assets.version = '1.0'
 # Rails.application.config.assets.precompile += %w( search.js )
 #Rails.configuration.assets.precompile += %w[sw_push.js.erb manifest.json push_notification.js.erb welcome.js user_options_form.js]
 Rails.configuration.assets.precompile += %w[sw_push.js.erb]
+
+# Add node_modules folder to the asset load path.
+Rails.application.config.assets.paths << Rails.root.join("node_modules")

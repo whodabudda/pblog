@@ -1,17 +1,7 @@
-   
-<%#@type = local_assigns[:type] %>
-<%#@title = local_assigns[:title] %>
-<%
-my_debug("title: #{@title} rants_only: #{@rants_only}  commentable_contents: #{@commentable_contents.class.name} #{@commentable_contents.class.ancestors}")
-%>
-
-<% 
-	# loop through the collection of commentable_contents, filtering them to show only one type.
-	# Each type is displayed in its own scrollable column, along with its comments.
-	# the select statement blows up if contents are nil, so check for nil first.
-%>
 <% if ! @commentable_contents.nil? %>
   <% @commentable_contents.order(publish_dt: :desc).each do |cc|  %>
-	<%= render partial: "shared/content/table_content_row", locals: { cc: cc} %>
+    <% Rails.logger.debug("Rendering content row for: #{cc.id}  : #{cc.publish_dt} : #{cc.title }") %>
+    <%= render partial: "shared/content/table_content_row", locals: { cc: cc} %>
   <%end #end commentable_contents select%>
- <%end #end if commentable_contents nil%>
+<%end #end if commentable_contents nil%>
+<p class="debug"> <%= session.inspect %> </p>

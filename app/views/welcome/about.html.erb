@@ -2,7 +2,7 @@
 <div class="container">
   <div class="row">
     <div class="col-10 justify-content-center m-5">
-     <%  
+      <%  
          #
          #The review status can also be translated using 
          #rails I18n.t :key, scope: [:comma separated scope names]
@@ -14,13 +14,13 @@
          data = YAML::load(File.open("config/locales/en.yml"))
          data["en"]["about_page_text"].each do |k|
      %>
-       <h4> <%= k[1]["name"] %> </h4>
-       <p> <%= k[1]["desc"] %> </p>
-     <% end %>
-     <p> <%#= cookies[:ajs_anonymous_id] %> </p>
-     <p> <%#= action_name %> </p>
-     <p> <%#= session.inspect %> </p>
-     <p> <%#= request.headers.env.reject { |key| key.to_s.include?('.') } %> </p>
-   </div>
+      <h4> <%= k[1]["name"] %> </h4>
+      <p> <%= k[1]["desc"] %> </p>
+    <% end %>
+    <p> <%#= cookies[:ajs_anonymous_id] %> </p>
+    <p> <%#= action_name %> </p>
+    <p> <%#= session.inspect %> </p>
+    <p> <%#= request.headers.env.reject { |key| key.to_s.include?('.') } %> </p>
   </div>
+</div>
 </div>

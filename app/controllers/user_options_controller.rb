@@ -77,11 +77,11 @@ class UserOptionsController < ApplicationController
     #          , action, icon
     @user_option
     @webpush_err = nil
-    messaging = WebPushNotification.new({
+    messaging = WebPushNotification.new(
      subscription: params[:subscription],
             title: 'New Content at Whodabudda' ,
             article: CommentableContent.last
-      })
+      )
     messaging.call
 #    rescue Webpush::ResponseError => e
 #      Rails.logger.info e[:body][:code]

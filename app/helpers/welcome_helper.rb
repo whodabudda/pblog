@@ -51,7 +51,7 @@ module WelcomeHelper
           # -1  == not an admin
           #  0  == is an admin, but not toggled on
           # > 0 == is a toggled on admin with this admin.id
-          #
+          # an incompatible combination of user and admin logins could cause problems here.  For example, if a user logs in as an admin, then logs out, then logs in as a non-admin, the session variable will still be set to the admin id.  This is a bug that needs to be worked on.
           session[:current_admin_id] = 0
 	      else
            my_debug("Setting session current_admin_id to -1" )

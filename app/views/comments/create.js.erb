@@ -1,2 +1,4 @@
 $('#pblogModal').modal('toggle');
+const modal = new bootstrap.Modal(document.getElementById('pblogModal'));
+modal.toggle();
 $('#comments_list').append("<%= escape_javascript("#{render :partial => 'shared/content/table_comment_row', :locals => { :c => @comment }}").html_safe %>");

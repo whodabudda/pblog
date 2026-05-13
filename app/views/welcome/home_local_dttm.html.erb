@@ -10,11 +10,16 @@ render it twice, once without the date param, and then with.
 It also allows us to find the local tz without adding extra js libraries.
 -->
 <div>
-<%= link_to 'render root with local_dttm',  welcome_home_path , class: "local_dttm" ,id: "local_dttm_id" , :method => :post %> 
+  <%= link_to 'render root with local_dttm',  welcome_home_path , class: "local_dttm" ,id: "local_dttm_id" , :method => :post, hidden: true %>
+  <%= Rails.logger.info "In home_local_dttm.html.erb" %>
 </div>
-<script type="text/javascript">
-let local_dttm = Date()
-var a = document.getElementById('local_dttm_id'); //or grab it by tagname etc
-a.href = a.href + "?local_dttm=" + local_dttm
-a.click()
-</script>
+<% if false %>
+  <script>
+    console.log("entered script for local_dttm_id anchor")
+    let local_dttm = Date()
+    var a = document.getElementById('local_dttm_id'); //or grab it by tagname etc
+    a.href = a.href + "?local_dttm=" + local_dttm
+    console.log("ready to click local_dttm_id anchor")
+    a.click()
+  </script>
+<% end %>

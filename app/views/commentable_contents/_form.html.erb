@@ -1,28 +1,26 @@
- <div class="container-fluid main-container">
-    <div class="row flex-row-full align-items-start">
-        <div class="col-xs-12 con-resize-full">
-
+<div class="container-fluid main-container">
+  <div class="row flex-row-full align-items-start">
+    <div class="col-xs-12 con-resize-full">
       <%#commentable_content.content.force_encoding("UTF-8") %>
       <%= form_for(commentable_content ) do |f| %>
         <% if commentable_content.errors.any? %>
           <div id="error_explanation">
             <h2><%= pluralize(commentable_content.errors.count, "error") %> prohibited this commentable_content from being saved:</h2>
-
             <ul>
-            <% commentable_content.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
+              <% commentable_content.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
             </ul>
           </div>
         <% end %>
-         <div class="field">
-           <%= f.label :picture,  class: "custom-file-upload"  do %>
-              <%= image_tag(commentable_content.picture.url(:thumb)) %>
-             <span> <%= File.basename(commentable_content.picture.to_s) %> </span>
-             <%= f.file_field :picture  %>
-           <%end%>
-           <%#= f.label :picture_url, File.basename(commentable_content.picture.to_s) %>
-         </div>
+        <div class="field">
+          <%= f.label :picture,  class: "form-control"  do %>
+            <%= image_tag(commentable_content.picture.url(:thumb)) %>
+            <span> <%= File.basename(commentable_content.picture.to_s) %> </span>
+            <%= f.file_field :picture  %>
+          <%end%>
+          <%#= f.label :picture_url, File.basename(commentable_content.picture.to_s) %>
+        </div>
         <div class="field">
           <%= f.label :title %><br>
           <%= f.text_field :title, :class => 'col-8' %>
@@ -33,7 +31,10 @@
         </div>
         <div class="field">
           <%= f.label :content %><br>
-          <%= f.text_area :content, :class => 'content-text-input editor',:id => 'editor' %>
+          <%#= f.text_area :content, :class => 'content-text-input editor',:id => 'editor' %>
+          <div data-controller="quill">
+            <%= f.text_area :content, data: { quill_target: "input" } %>
+          </div>
         </div>
         <div class="field">
           <% if (! commentable_content.publish_dt.nil?) && commentable_content.publish_dt < Time.current %>
@@ -41,19 +42,18 @@
             <%= f.text_field :publish_dt, readonly: true%>
           <%else%>
             <%= f.label "Publish?" %>
-             <%= check_box :publish, "publish" %>
-             <p class="inline-el-attn">(The article is available to users, and cannot be revised after publishing.) </p> 
+            <%= check_box :publish, "publish" %>
+            <p class="inline-el-attn">(The article is available to users, and cannot be revised after publishing.) </p>
           <%end%>
         </div>
         <% if action_name == "new" %>
           <div class="field">
-           <%= f.text_field :created_by_id, value: current_admin.id, hidden: true,readonly: true%>
-         </div>
+            <%= f.text_field :created_by_id, value: current_admin.id, hidden: true,readonly: true%>
+          </div>
         <% end %>
         <div class="field">
           <%= f.text_field :modified_by_id, value: current_admin.id, hidden: true,readonly: true%>
         </div>
-
         <div class="actions">
           <%= f.submit %>
         </div>
@@ -61,29 +61,3 @@
     </div>
   </div>
 </div>
-<%if false%>
-<div class="field">
-          <% if (! commentable_content.publish_dt.nil?) && commentable_content.publish_dt < Time.current
-              @readonly_publish_dt = true
-            else
-              @readonly_publish_dt = false
-            end
-          %>
-          <%= f.label :publish_dt %><br>
-          <%= f.datetime_select :publish_dt, { :order => [:year,:month, :day, :hour, :minute],:start_year => Date.today.year,:end_year => Date.today.year + 1 } ,readonly: @readonly_publish_dt%>
-        </div>
-<%end%>
-
-<script>
-MyClassicEditor
-    .create( document.querySelector( '#editor' ) )
-    .then( editor => {
-      //window.editor = editor;
-      console.log (Array.from( editor.ui.componentFactory.names() ) );
-    } )
-    .catch( err => {
-      console.error( err.stack );
-    } );
-
-//console.log (ClassicEditor.builtinPlugins.map( plugin => plugin.pluginName ));
-</script>

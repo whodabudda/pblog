@@ -8,6 +8,8 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_admin! , only: [:new,:create,:edit,:destroy,:update]
   after_action :log_analytic_event , only: [:new,:create,:edit,:destroy,:update], if: :user_signed_in?
   before_action :persist_last_visited_path
+  before_action :set_active_storage_url_options
+
   def log_analytic_event
     Analytics.track(user_id: current_user.id ,event: "#{params[:controller]} : #{params[:action]}" )
   end
@@ -59,5 +61,12 @@ class ApplicationController < ActionController::Base
     #Rails.logger.info "#{request.headers.env.reject { |key| key.to_s.include?('.')} } "
   end
  end
+ def set_active_storage_url_options
+    ActiveStorage::Current.url_options = {
+      protocol: request.protocol,
+      host: request.host,
+      port: request.port
+    }
+  end
 
 end

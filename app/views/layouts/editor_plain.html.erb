@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag "editor_plain", defer: true %>
+    <%= javascript_include_tag "editor_plain", defer: true %>
+  </head>
+  <body>
+    <%= yield %>
+  </body>
+</html>

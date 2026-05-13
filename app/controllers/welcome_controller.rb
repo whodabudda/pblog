@@ -1,6 +1,8 @@
 class WelcomeController < ApplicationController
   def home
+    Rails.logger.info "WelcomeController:home session is: " + session.to_hash.to_s
     if session[:local_dttm_tz].nil? 
+    Rails.logger.info "WelcomeController:home  local_dttm_tz is nil"
       if params[:local_dttm].nil?
         render :home_local_dttm
       else
@@ -11,6 +13,8 @@ class WelcomeController < ApplicationController
   end
 
   def about
+  #render layout: "editor_plain" 
+
   end
 
   def doc

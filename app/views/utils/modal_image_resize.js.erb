@@ -1,9 +1,16 @@
 //
-// This js is used for enlarging images.  For example, either the image for the article, or the 
-// avatar for the user.
-// Change the title to match either the article title or the name of the user
-//
+// This js is used for enlarging images.  For example, either the image for the article
+// or the avatar for the user.
+// @image_title is set in controllers/utils_controller.rb, and is either the article title or the name of the user 
 $("#pblogModalLongTitle").text('<%= escape_javascript("#{@image_title}").html_safe %>');
-
 $('.modal-body-placeholder').html('<%= j render partial: "shared/utils/image_resize", locals: { image_name: @image_name } %>');
-$('#pblogModal').modal("show");
+
+
+
+
+//changes for Bootstrap 5.2.3
+// In Bootstrap 5, the way to show a modal has changed.  Instead of using $('#pblogModal').modal('show'), we need to use the Bootstrap Modal API.  This involves getting the modal element, checking if there is an existing instance of the modal, disposing of it if it exists, and then creating a new instance and showing it. 
+modalEl = document.getElementById('pblogModal');
+existing = bootstrap.Modal.getInstance(modalEl);
+if (existing) existing.dispose();
+bootstrap.Modal.getOrCreateInstance(modalEl).show();

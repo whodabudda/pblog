@@ -1,59 +1,23 @@
-/// Add the pblogModal title
+// Add the pblogModal title
+console.log("Rendering new comment form in modal");
 $('#pblogModal h5').html("<i class='glyphicon glyphicon-pencil modal-title' id='pblogModalLongTitle'></i> Add Comment");
- 
+
 // Render the edit form
 $('.modal-body-placeholder').html('<%= j render partial: "form", locals: { ismodal:  "true" } %>');
 
-//////////////////////////////////////////////////////////////////////////////////
-
-
-//Show the dynamic pblogModal
+// Show the modal
 $('#pblogModal').modal("show");
- 
-// Set focus to the first element
-$('#pblogModal').on('shown.bs.modal', function () {
-	  $('.first_input').focus()
- });
+const modal = new bootstrap.Modal(document.getElementById('pblogModal'));
+modal.toggle();
 
-MyClassicEditor
-    .create( document.querySelector( '#editor' ) )
-    .then( editor => {
-      <%if admin_on? %>
-      editor.isReadOnly = true;  //don't allow admins to edit the user's content
-      <%end%>
-        console.log( editor );
-    } )
-    .catch( error => {
-        console.error( error );
-   } );
+// Run once when fully shown
+//$('#pblogModal').one('shown.bs.modal', function () {
 
+//$('.first_input').focus();
+//});
+// Clean up on close. Do only once to avoid multiple bindings if modal is opened multiple times
 
-/*
-CKEDITOR.replace( 'comment_text', {
-	<% if admin_on? %>
-    toolbar: 'AdminToolbar' 
-	<% else %>
-    toolbar: 'UserToolbar' 
-	<% end %>
-} );
-*/
-//CKEDITOR.replace( 'comment_text', {
-//	toolbar: <%=  admin_on? ? 'AdminToolbar' : 'UserToolbar' %>
-//} );
-
-/*
-$(document).ready(function(){
-$.fn.modal.Constructor.prototype._enforceFocus = function () {
-    modal_this = this
-    $(document).on('focusin.modal', function (e) {
-        if (modal_this.$element[0] !== e.target && !modal_this.$element.has(e.target).length
-        // add whatever conditions you need here:
-        &&
-        !$(e.target.parentNode).hasClass('cke_dialog_ui_input_select') && !$(e.target.parentNode).hasClass('cke_dialog_ui_input_text')) {
-        	alert("Hit the focus event!")
-            modal_this.$element.focus()
-        }
-    })
-};
-});
-*/
+document.getElementById('pblogModal').addEventListener('hidden.bs.modal', function () {
+//currently empty placeholder
+//console.log("Modal closed, cleanup if necessary");
+},{ once: true  });

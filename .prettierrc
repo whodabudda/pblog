@@ -1,0 +1,17 @@
+
+{
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "overrides": [
+    {
+      "files": "*.js.erb"
+    },
+    {
+      "files": "*.html.erb",
+      "options": { "parser": "html" }
+    }
+  ]
+}
