@@ -3,7 +3,9 @@ class Comment < ApplicationRecord
   belongs_to :commentable_content, foreign_key: :commentable_id
   belongs_to :user
   has_many :comment_reviews
- has_many_attached :embedded_images
+  has_many_attached :embedded_images
+
+  validates :comment_text, presence: true
   #def commentable_type=(sType)
   #   super(sType.to_s.classify.constantize.base_class.to_s)
   #end

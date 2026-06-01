@@ -30,7 +30,7 @@ my_debug("title: #{@title} commentable_contents: #{@commentable_contents.class.n
       </tr>
       <tr>
         <td id='detail-heading' colspan="5"><%= cc.extract %></td>
-        <td> <%= link_to 'Comment', new_commentable_content_comments_path(cc) %> </td>
+        <td> <%= link_to "Comment", new_commentable_content_comments_path(cc), data: { turbo_stream: true } %> </td>
       </tr>
       <% cc.comments.each do |c| %>
       <tr>

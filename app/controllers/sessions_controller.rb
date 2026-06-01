@@ -22,13 +22,11 @@ class SessionsController < Devise::SessionsController
    def destroy
     if admin_signed_in?
       session[:current_admin_id] = 0
-      super
     else
       session[:current_admin_id] = -2
-      super
-      reset_session
     end
-    Rails.logger.info "After Delete Session, current_admin_id is: #{ session[:current_admin_id] }  and Session id is: #{session.id}"
+    super
+    Rails.logger.info "After Delete Session, current_admin_id is: #{session[:current_admin_id]} and Session id is: #{session.id}"
    end
 
 #  def after_sign_in_path_for(resource)

@@ -7,7 +7,7 @@ class CommentsController < ApplicationController
   #so should be allowed access.  The admin cannot change the content of the comment.
   skip_before_action :authenticate_user! ,only: [:edit]
   def index
-    @comments = Comment.all.order(created_at DESC)
+    redirect_to welcome_home_path
   end
 
   def show_admin
@@ -21,28 +21,34 @@ class CommentsController < ApplicationController
   def show
     @comment
   end
-
   def new
     @comment = Comment.new
     @comment.commentable_id = params[:commentable_content_id]
     @comment.user_id = current_user.id
-    #@comment.commentable_type = CommentableContent.find(params[:commentable_content_id]).type
-    #@type = @comment.commentable_type
+  
     respond_to do |format|
-      format.html
-      format.js
+      format.html do
+        if params[:commentable_content_id].present?
+          redirect_to commentable_contents_show_by_id_path(id: params[:commentable_content_id]),
+                      notice: "Use Add Comment on the article to open the comment form."
+        else
+          redirect_to welcome_home_path
+        end
+      end
       format.turbo_stream
     end
   end
 
   #
-  #generally called as JS; modal uses turbo_stream
+  # Modal uses turbo_stream; HTML requests redirect back to the article.
   #
   def edit
     @comment
     respond_to do |format|
-      format.html { redirect_to(request.referer || welcome_home_path) }
-      format.js
+      format.html do
+        redirect_to commentable_contents_show_by_id_path(id: @comment.commentable_id),
+                    notice: "Use Edit on the comment to open the comment form."
+      end
       format.turbo_stream
     end
   end
@@ -67,9 +73,12 @@ class CommentsController < ApplicationController
         format.html {redirect_to welcome_home_path, notice: "Comment was successfully saved"}
         format.json { render :show, status: :created, location: @comment}
         format.turbo_stream
-        format.js
       else
-        format.html { render :new }
+        format.html do
+          redirect_to commentable_contents_show_by_id_path(id: @comment.commentable_id),
+                      alert: @comment.errors.full_messages.to_sentence
+        end
+        
         format.json { render json: @comment.errors, status: :unprocessable_entity }
         format.turbo_stream do
           render turbo_stream: [
@@ -101,7 +110,10 @@ class CommentsController < ApplicationController
         format.json { render :show, status: :ok, location: @comment }
         format.turbo_stream
       else
-        format.html { render :edit }
+        format.html do
+          redirect_to commentable_contents_show_by_id_path(id: @comment.commentable_id),
+                      alert: @comment.errors.full_messages.to_sentence
+        end
         format.json { render json: @comment.errors, status: :unprocessable_entity }
         format.turbo_stream do
           render turbo_stream: [

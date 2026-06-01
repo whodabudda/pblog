@@ -19,38 +19,36 @@ document.addEventListener('click', function (e) {
   }
 });
 
+function redirectLocalDttmIfNeeded() {
+  const link = document.getElementById("local_dttm_id");
+  if (!link) return;
+
+  const url = new URL(link.href, window.location.origin);
+  if (url.searchParams.has("local_dttm")) return;
+
+  url.searchParams.set("local_dttm", new Date().toString());
+  window.location.assign(url.toString());
+}
+
 // Only needs to handle Collapse instance creation
 document.addEventListener("turbo:load", function () {
   const navbarCollapse = document.querySelector('.navbar-collapse');
   if (navbarCollapse) {
     bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false });
   }
-});
-  // Close dropdown menus
-  //document.querySelectorAll('.dropdown-toggle')
-  //.forEach(el => new bootstrap.Dropdown(el));
 
-  // Hide modal focus trap to allow focus on elements outside modal, such as search input in header// Runs once at startup
-const modalEl = document.getElementById('modal-container');
-if (modalEl) {
-  bootstrap.Modal.getOrCreateInstance(modalEl, { focus: false });
+  const modalEl = document.getElementById('modal-container');
+  if (modalEl) {
+    bootstrap.Modal.getOrCreateInstance(modalEl, { focus: false });
 
-  modalEl.addEventListener('shown.bs.modal', function () {
-    const input = this.querySelector('input');
-    if (input) input.focus();
-  });
-}
-  // Set local time once, then redirect with param
-  const link = document.getElementById("local_dttm_id");
-  if (link) {
-    const localDttm = new Date().toString();
-    const url = new URL(link.href);
-
-    if (!url.searchParams.has("local_dttm")) {
-      url.searchParams.set("local_dttm", localDttm);
-      window.location = url.toString();
-    }
+    modalEl.addEventListener('shown.bs.modal', function () {
+      const input = this.querySelector('input');
+      if (input) input.focus();
+    });
   }
+
+  redirectLocalDttmIfNeeded();
+});
 
 document.addEventListener("turbo:before-cache", function () {
   const placeholder = document.querySelector('.modal-body-placeholder');

@@ -35,7 +35,7 @@ one:
     advantage from it? But who has any right to find fault with a man who chooses
     to enjoy a pleasure that has no annoying consequences, or one who avoids a pain
     that produces no resultant pleasure?"</p>'
-  created_by: one
+  created_by_id: 1
   created_at: "2020-03-08 15:26:23.000000000 Z"
   updated_at: "2020-03-08 15:26:23.000000000 Z"
   publish_dt: "2020-03-08 15:26:23.000000000 Z"
@@ -69,7 +69,7 @@ two:
     advantage from it? But who has any right to find fault with a man who chooses
     to enjoy a pleasure that has no annoying consequences, or one who avoids a pain
     that produces no resultant pleasure?"</p>'
-  created_by: one
+  created_by_id: 1
   created_at: "2020-03-08 15:26:23.000000000 Z"
   updated_at: "2020-03-08 15:26:23.000000000 Z"
   publish_dt: "2020-03-08 15:26:23.000000000 Z"

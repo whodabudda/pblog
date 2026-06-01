@@ -1,15 +1,17 @@
 class WelcomeController < ApplicationController
   def home
     Rails.logger.info "WelcomeController:home session is: " + session.to_hash.to_s
-    if session[:local_dttm_tz].nil? 
-    Rails.logger.info "WelcomeController:home  local_dttm_tz is nil"
+    # Timezone capture only matters for signed-in users (see set_current_user_timezone).
+    # After log off, session is cleared; show home directly instead of the blank local_dttm stub.
+    if user_signed_in? && session[:local_dttm_tz].nil?
+      Rails.logger.info "WelcomeController:home local_dttm_tz is nil"
       if params[:local_dttm].nil?
         render :home_local_dttm
-      else
-        set_local_session_tz
+        return
       end
+      set_local_session_tz
     end
-  	@commentable_contents = CommentableContent.all
+    @commentable_contents = CommentableContent.all
   end
 
   def about

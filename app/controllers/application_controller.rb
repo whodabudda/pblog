@@ -38,7 +38,11 @@ class ApplicationController < ActionController::Base
    else
     root_path
    end
-  end 
+  end
+
+  def after_sign_out_path_for(_resource_or_scope)
+    welcome_home_path
+  end
   
   def set_current_user_timezone
     if user_signed_in? && !session[:local_dttm_tz].nil?
