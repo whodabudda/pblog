@@ -36,9 +36,17 @@ pidfile ENV["PIDFILE"] if ENV["PIDFILE"]
 #It will be listened on for HTTP traffic. The ssl_bind port below will be listend on for HTTPS traffic.
 #If they both have the same port number, you will get a conflict, Address in Use error.
 port ENV.fetch("PORT", 3000)
-puts "===READY to BIND port 3443 ==="
-ssl_bind "0.0.0.0", "3443", {
-  key:  File.expand_path("ssl/dev.key", __dir__),
-  cert: File.expand_path("ssl/dev.crt", __dir__),
-  verify_mode: "none"
-}
+# HTTPS for development, reachable from the LAN at https://10.0.0.72:3443.
+# The certificate is issued by the local minica CA (shared with mylife); trust
+# ~/minica/minica.pem in the browser's OS. Override with SSL_KEY / SSL_CERT.
+ssl_key  = ENV.fetch("SSL_KEY",  File.expand_path("~/minica/10.0.0.72/key.pem"))
+ssl_cert = ENV.fetch("SSL_CERT", File.expand_path("~/minica/10.0.0.72/cert.pem"))
+if File.exist?(ssl_key) && File.exist?(ssl_cert)
+  ssl_bind "0.0.0.0", ENV.fetch("SSL_PORT", "3443"), {
+    key:  ssl_key,
+    cert: ssl_cert,
+    verify_mode: "none"
+  }
+else
+  puts "=== HTTPS disabled: #{ssl_cert} not found ==="
+end
