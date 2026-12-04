@@ -109,3 +109,6 @@ stage
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
+
+# private keys for local dev certs - never commit
+/config/ssl/*.key
